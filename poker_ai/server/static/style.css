@@ -1,0 +1,38 @@
+:root{--bg:#0f1318;--panel:#171c23;--line:#262d37;--text:#e6e9ee;--mute:#8b95a5;--acc:#3fb37f;--warn:#e0a84a;--bad:#e05a5a;--red:#e2475a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;gap:16px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:17px;margin:0}h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 10px}
+h3{font-size:13px;margin:14px 0 6px;color:var(--mute)}small{font-weight:400}
+.status{color:var(--mute);font-size:12px;flex:1}.controls{display:flex;gap:8px;flex-wrap:wrap}
+button,.file{background:var(--acc);color:#0b1a12;border:0;border-radius:6px;padding:6px 12px;font-weight:600;cursor:pointer;font-size:13px}
+.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}.file input{display:none}
+main{display:grid;grid-template-columns:minmax(340px,1.25fr) minmax(260px,.9fr) minmax(300px,1fr) minmax(320px,1.1fr);gap:12px;padding:12px}
+@media(max-width:1400px){main{grid-template-columns:1fr 1fr}}@media(max-width:800px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.frame-wrap{position:relative;background:#0a0d11;border-radius:6px;min-height:120px;overflow:hidden}
+#frame{width:100%;display:none}#noframe{color:var(--mute);padding:24px;text-align:center;font-size:12px}
+.cards-row{display:flex;gap:18px;margin:10px 0}.lbl{font-size:11px;color:var(--mute)}
+.cards{display:flex;gap:4px;min-height:44px}.card{background:#f6f6f6;color:#111;border-radius:5px;width:34px;height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.card.r{color:var(--red)}.card.unk{background:#333a45;color:var(--mute)}.card.unc{outline:2px solid var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:500}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.kv td:first-child{color:var(--mute);width:45%}.players td{font-size:12px}.players tr.out{opacity:.45}.players tr.hero{color:var(--acc)}
+.bigrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.big{background:#11161c;border-radius:8px;padding:8px}
+.big span{display:block;font-size:11px;color:var(--mute)}.big b{font-size:20px;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:10px 0;background:#222}.bar i{display:block;height:100%}
+#barWin{background:var(--acc)}#barTie{background:#9aa3b0}#barLose{background:var(--bad)}
+.recbox{font-size:20px;font-weight:700;padding:10px;border-radius:8px;background:#11161c;margin-bottom:8px}
+.recbox small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.actions tr.best{background:rgba(63,179,127,.12)}.pos{color:var(--acc)}.neg{color:var(--bad)}
+ul{padding-left:18px;margin:4px 0;font-size:12.5px;color:#c9ced6}.conf{font-size:12px;color:var(--mute);margin-top:8px}
+.chat{display:flex;flex-direction:column;max-height:calc(100vh - 110px)}#messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;min-height:240px}
+.msg{padding:8px 10px;border-radius:8px;max-width:100%;overflow-x:auto}.msg.user{background:#23412f;align-self:flex-end}
+.msg.assistant{background:#11161c}.msg.system{color:var(--mute);font-size:12px;align-self:center}
+.msg table{margin:6px 0}.msg p{margin:4px 0}.msg code{background:#222a33;padding:1px 4px;border-radius:3px}
+.suggest{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.suggest button{background:#1f2630;color:var(--text);font-weight:400;font-size:11.5px;padding:4px 8px}
+#chatForm{display:flex;gap:6px}#chatInput{flex:1;background:#0d1116;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:8px}
+.manual{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.manual label{display:flex;flex-direction:column;font-size:11px;color:var(--mute);gap:2px}
+.manual input,.manual select{background:#0d1116;border:1px solid var(--line);color:var(--text);border-radius:5px;padding:5px}
+.manual .chk{flex-direction:row;align-items:center;gap:6px}.manual button{grid-column:1/-1}
+details summary{cursor:pointer;color:var(--mute);margin-top:10px;font-size:12.5px}
+.warn{color:var(--warn);font-size:12px}footer{color:var(--mute);font-size:11.5px;padding:4px 16px 14px}

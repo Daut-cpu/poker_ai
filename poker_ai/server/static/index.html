@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poker AI Assistant</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Poker AI Assistant</h1>
+  <div class="status" id="status">…</div>
+  <div class="controls">
+    <button id="btnCapture">▶ Захват экрана</button>
+    <button id="btnStop" class="ghost">■ Стоп</button>
+    <button id="btnDemo" class="ghost" title="Шаг встроенного симулятора стола">Симулятор: шаг</button>
+    <label class="ghost file">Скриншот…<input type="file" id="fileFrame" accept="image/*"></label>
+  </div>
+</header>
+
+<main>
+  <section class="panel game">
+    <h2>Game View</h2>
+    <div class="frame-wrap"><img id="frame" alt="Кадр стола появится после захвата"><div id="noframe">Кадров нет — запустите захват, загрузите скриншот, включите симулятор или введите раздачу вручную.</div></div>
+    <div class="cards-row">
+      <div><span class="lbl">Hero</span><div id="heroCards" class="cards"></div></div>
+      <div><span class="lbl">Board</span><div id="boardCards" class="cards"></div></div>
+    </div>
+    <table class="kv" id="gameInfo"></table>
+    <table class="players" id="players"></table>
+    <details>
+      <summary>Ручной ввод / исправление распознавания</summary>
+      <form id="manual" class="manual">
+        <label>Карты Hero <input name="hero_cards" placeholder="Ah Kd"></label>
+        <label>Борд <input name="board" placeholder="2c 7d 9h"></label>
+        <label>Банк (без текущих ставок) <input name="pot" type="number" step="any"></label>
+        <label>К коллу <input name="to_call" type="number" step="any"></label>
+        <label>Стек Hero <input name="hero_stack" type="number" step="any"></label>
+        <label>Стек соперника <input name="villain_stack" type="number" step="any"></label>
+        <label>Соперников <input name="opponents" type="number" min="1" max="9"></label>
+        <label>Позиция Hero <select name="position"><option></option><option>UTG</option><option>MP</option><option>HJ</option><option>CO</option><option>BTN</option><option>SB</option><option>BB</option></select></label>
+        <label>Позиция соперника <select name="villain_position"><option></option><option>UTG</option><option>MP</option><option>HJ</option><option>CO</option><option>BTN</option><option>SB</option><option>BB</option></select></label>
+        <label>BB <input name="big_blind" type="number" step="any" placeholder="1"></label>
+        <label class="chk"><input type="checkbox" name="new_hand"> новая раздача</label>
+        <button type="submit">Применить и рассчитать</button>
+      </form>
+    </details>
+  </section>
+
+  <section class="panel stats">
+    <h2>Statistics</h2>
+    <div class="bigrow">
+      <div class="big"><span>Equity</span><b id="sEquity">—</b></div>
+      <div class="big"><span>Win</span><b id="sWin">—</b></div>
+      <div class="big"><span>Pot odds</span><b id="sPotOdds">—</b></div>
+      <div class="big"><span>Outs</span><b id="sOuts">—</b></div>
+    </div>
+    <div class="bar" title="Win / Tie / Lose"><i id="barWin"></i><i id="barTie"></i><i id="barLose"></i></div>
+    <table class="kv" id="probTable"></table>
+    <h3>Диапазоны соперников <small>(модель, не факт)</small></h3>
+    <div id="ranges"></div>
+  </section>
+
+  <section class="panel rec">
+    <h2>Recommendation</h2>
+    <div id="recBox" class="recbox">—</div>
+    <table class="actions" id="actions"></table>
+    <h3>Допущения и риски</h3>
+    <ul id="assumptions"></ul>
+    <div id="confidence" class="conf"></div>
+  </section>
+
+  <section class="panel chat">
+    <h2>AI Chat</h2>
+    <div id="messages"></div>
+    <div class="suggest">
+      <button>Что происходит сейчас?</button><button>Какая вероятность победы?</button><button>Сравни Fold, Call и Raise</button>
+      <button>Почему ты рекомендуешь это решение?</button><button>Какая вероятность, что у соперника сет?</button>
+      <button>Какие карты могут улучшить мою руку?</button><button>Как изменится Equity на River?</button>
+    </div>
+    <form id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Спросите о раздаче…"><button>➤</button></form>
+  </section>
+</main>
+<footer>Ассистент только анализирует: он не управляет игровым клиентом. Соблюдайте правила используемых площадок — многие запрещают сторонние подсказки во время игры на реальные деньги.</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
