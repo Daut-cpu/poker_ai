@@ -234,10 +234,14 @@ def select_region_interactive(monitor: int = 1) -> Optional[Region]:
     import cv2
     src = MSSSource(Region(monitor=monitor))
     full = src.grab_monitor()
+    # On Retina/HiDPI screens the screenshot has more pixels than the monitor has
+    # logical points, while capture regions are given in points.
+    points_per_pixel = src.monitors[monitor - 1]["width"] / full.shape[1]
     scale = min(1.0, 1600 / full.shape[1])
     view = cv2.resize(full, None, fx=scale, fy=scale) if scale < 1 else full
     x, y, w, h = cv2.selectROI("Выделите область стола и нажмите Enter", view, showCrosshair=True)
     cv2.destroyAllWindows()
     if w == 0 or h == 0:
         return None
-    return Region(monitor, int(x / scale), int(y / scale), int(w / scale), int(h / scale))
+    k = points_per_pixel / scale
+    return Region(monitor, int(x * k), int(y * k), int(w * k), int(h * k))

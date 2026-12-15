@@ -20,7 +20,10 @@ from ..core.cards import RANKS, SUITS, rank_of, suit_of
 from ..vision.profile import Rect, TableProfile
 from .layout import default_profile
 
+# The bundled font comes first: the simulator profile's glyph templates were
+# built with it, so the simulator renders identically on Linux, macOS and Windows.
 FONT_CANDIDATES = [
+    str(Path(__file__).parent / "fonts" / "DejaVuSans-Bold.ttf"),
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/Library/Fonts/Arial Bold.ttf",
     "C:/Windows/Fonts/arialbd.ttf",

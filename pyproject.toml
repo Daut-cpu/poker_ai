@@ -21,7 +21,6 @@ dependencies = [
 
 [project.optional-dependencies]
 llm = ["anthropic>=0.70"]
-gui = ["opencv-python>=4.8"]          # interactive region selection window
 ocr = ["paddleocr>=2.7"]
 yolo = ["ultralytics>=8.0"]
 dev = ["pytest>=8", "httpx>=0.27"]
@@ -34,6 +33,7 @@ include = ["poker_ai*"]
 
 [tool.setuptools.package-data]
 "poker_ai.server" = ["static/*"]
+"poker_ai.simulator" = ["fonts/*"]
 "poker_ai" = ["profiles/*/profile.json", "profiles/*/templates/*/*.png"]
 
 [tool.pytest.ini_options]
